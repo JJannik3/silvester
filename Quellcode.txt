@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#160e18">
+  <title>Ich kann flirten. | Silvester 2026/27</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='50' fill='%23791e3b'/%3E%3Cpath fill='%23f5ce92' d='M50 79C5 51 18 13 50 34C82 13 95 51 50 79Z'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #fff7eb;
+      --gold: #f5ce92;
+      --muted: #d3bfc9;
+      --line: #ffffff21;
+      --serif: Georgia, "Times New Roman", serif;
+      --wheel-size: clamp(256px, min(86vw, 54svh), 476px);
+    }
+
+    * { box-sizing: border-box }
+    body, h1, h2, h3, p { margin: 0 }
+    body {
+      background: #100c14;
+      color: var(--paper);
+      font: 1rem/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, textarea { font: inherit; color: inherit }
+    button, summary {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button { border: 0; background: none; padding: 0 }
+    button:disabled { cursor: default }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px }
+    [hidden] { display: none !important }
+    svg { display: block }
+    .art { position: absolute; width: 0; height: 0; overflow: hidden }
+
+    /* Startseite */
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: max(20px, env(safe-area-inset-top)) 16px max(14px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 49%, #43172c 0, #24121f 41%, #110d16 81%);
+    }
+    header, footer { position: relative; z-index: 1 }
+    .edition, .eyebrow, h3 {
+      font-size: .79rem;
+      font-weight: 650;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .edition {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    .edition::before, .edition::after {
+      content: "";
+      width: min(11vw, 55px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #edc38ca8);
+    }
+    .edition::after { transform: scaleX(-1) }
+    h1, h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -.045em;
+      text-wrap: balance;
+    }
+    h1 {
+      font-size: clamp(2.6rem, min(12.8vw, 8.5svh), 5.3rem);
+      word-spacing: .025em;
+      margin: clamp(8px, 1.6svh, 18px) 0 10px;
+    }
+    h1 em { color: var(--gold) }
+    #intro {
+      color: var(--muted);
+      font-size: clamp(1rem, 2svh, 1.15rem);
+      max-width: 29ch;
+      margin-inline: auto;
+      text-wrap: balance;
+    }
+    .stage {
+      width: var(--wheel-size);
+      margin-block: clamp(26px, 4.5svh, 52px) clamp(18px, 3.3svh, 38px);
+      position: relative;
+    }
+    #sky {
+      position: absolute;
+      inset: -25% -75%;
+      width: 250%;
+      height: 150%;
+      overflow: visible;
+      pointer-events: none;
+      z-index: -1;
+    }
+    .wheel {
+      display: block;
+      width: 100%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      filter: drop-shadow(0 14px 18px #09050a88);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .wheel > svg { width: 100%; height: auto; overflow: visible }
+    .rotor { transform-origin: 400px 400px; transform-box: view-box }
+    .wheel text {
+      font: 600 28px Arial, sans-serif;
+      font-variant-numeric: tabular-nums;
+      text-anchor: middle;
+    }
+    .wheel.small { width: min(49vw, 28svh, 224px); margin: 22px auto 16px }
+    .small text { font-size: 58px }
+    footer { display: grid; justify-items: center; width: min(100%, 344px) }
+    .primary, .secondary, .quiet {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-weight: 600;
+      min-height: 44px;
+      transition: transform .18s, filter .18s, background-color .18s;
+    }
+    .primary, .secondary {
+      width: 100%;
+      border-radius: 100px;
+      padding: 13px 22px;
+      min-height: 52px;
+      font-size: 1.05rem;
+    }
+    .primary {
+      background: linear-gradient(110deg, #edbd81, #ffe2ae 54%, #f0bf80);
+      color: #28151d;
+      box-shadow: inset 0 1px 0 #fff2ca88, 0 6px 24px #10061033;
+    }
+    #spin { min-height: 56px; font-size: 1.125rem }
+    .primary:disabled { filter: saturate(.55) brightness(.87) }
+    .secondary { border: 1px solid #e8ba855e; color: var(--gold) }
+    .quiet {
+      color: var(--muted);
+      font-size: .94rem;
+      font-weight: 500;
+      margin-inline: auto;
+      padding-inline: 8px;
+    }
+    #all { margin-top: 6px }
+    #all svg { color: var(--gold) }
+    .primary:active:not(:disabled), .secondary:active { transform: scale(.975) }
+    @media (hover: hover) {
+      .primary:hover:not(:disabled) { filter: brightness(1.07) }
+      .quiet:hover { color: var(--paper) }
+      .secondary:hover { background-color: #ffffff0a }
+    }
+
+    /* Ergebnis und Feldauswahl */
+    html:has(dialog[open]) { overflow: hidden }
+    dialog {
+      width: min(92vw, 440px);
+      max-width: none;
+      max-height: 90vh;
+      max-height: 90dvh;
+      padding: 0;
+      border: 1px solid #ebc49155;
+      border-radius: 26px;
+      color: var(--paper);
+      background: linear-gradient(155deg, #371c2f 0, #211420 55%, #1c131f 100%);
+      box-shadow: 0 24px 80px #0805079c;
+      text-align: center;
+      overscroll-behavior: contain;
+    }
+    dialog::backdrop {
+      background: #0c0811c4;
+      -webkit-backdrop-filter: blur(7px);
+      backdrop-filter: blur(7px);
+    }
+    #close {
+      position: absolute;
+      right: 7px;
+      top: 7px;
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      color: var(--muted);
+      border-radius: 50%;
+    }
+    #view { padding: 42px clamp(20px, 6vw, 32px) 24px }
+    .eyebrow { margin-inline: 14px; font-size: .78rem }
+    h2 {
+      font-size: clamp(2.25rem, 10.1vw, 3.25rem);
+      margin: 15px 0;
+      overflow-wrap: anywhere;
+      outline: none !important;
+    }
+    .message {
+      font-size: 1.13rem;
+      color: #f1e4e6;
+      line-height: 1.5;
+      text-wrap: pretty;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .note { color: var(--muted); font-size: .91rem; margin-top: 15px }
+    .actions { display: grid; gap: 10px; margin-top: 26px }
+    .actions .quiet { margin-block: -3px }
+    .actions .note { margin-top: 5px }
+    .results { text-align: left; margin-top: 18px; font-size: 1rem }
+    .results p { border-top: 1px solid var(--line); padding-top: 12px; margin-top: 12px }
+    .results strong { display: block; color: var(--gold); margin-bottom: 4px }
+    textarea {
+      width: 100%;
+      margin-top: 16px;
+      resize: vertical;
+      background: #120d16a6;
+      border: 1px solid #edc38c77;
+      border-radius: 14px;
+      padding: 14px;
+    }
+    textarea::placeholder { color: #b6a2ac }
+    dialog.catalog { overflow: hidden }
+    .catalog #view {
+      max-height: min(90dvh, 780px);
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 12px;
+    }
+    .catalog h2 { font-size: 2.15rem; margin: 6px 0 13px }
+    .fields {
+      text-align: left;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: #976e7e transparent;
+      padding: 4px;
+    }
+    h3 { margin: 19px 0 6px }
+    h3:first-child { margin-top: 2px }
+    .row {
+      list-style: none;
+      min-height: 48px;
+      width: 100%;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      text-align: left;
+      padding: 10px 0;
+    }
+    .row::-webkit-details-marker { display: none }
+    .number { color: var(--gold); font-variant-numeric: tabular-nums; font-size: .89rem }
+    summary::after { content: "+"; color: var(--gold); margin-left: auto; font-size: 1.3rem }
+    details[open] summary::after { content: "−" }
+    details p { margin: 10px 0 14px 29px; color: var(--muted) }
+    @media (max-width: 660px) {
+      #sky g:first-child { transform: translate(15px, 22px) scale(.73) }
+      #sky g:nth-child(2) { transform: translate(793px, 743px) scale(.68) }
+      .edition { gap: 9px; letter-spacing: .12em }
+    }
+    @media (max-height: 740px) {
+      :root { --wheel-size: max(238px, min(83vw, calc(100svh - 297px))) }
+      .stage { margin-block: 24px 14px }
+      main { padding-block: max(12px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-bottom)) }
+      h1 { margin-block: 6px }
+      #all { margin-top: 0 }
+      #spin { min-height: 50px }
+      #view:has(.results) { padding-block: 34px 14px }
+      .results, .results p { margin-top: 8px }
+      .results + .actions { margin-top: 14px }
+      .wheel.small { width: min(44vw, 24svh); margin-bottom: 10px }
+      .results p { line-height: 1.35; padding-top: 8px }
+      .results:empty { display: none }
+    }
+    @media (max-width: 370px) {
+      .edition { letter-spacing: .1em; gap: 7px }
+      #view { padding-inline: 18px }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      dialog[open] { animation: reveal .24s ease-out }
+      @keyframes reveal {
+        from { opacity: 0; transform: translateY(12px) scale(.98) }
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Die Zeichnungen sind Teil der Datei. Das Rad braucht keine externen Ressourcen. -->
+  <svg class="art" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="brass" x2="75%" y2="100%">
+        <stop stop-color="#fff1c4"/>
+        <stop offset=".23" stop-color="#d89c61"/>
+        <stop offset=".46" stop-color="#ffdea2"/>
+        <stop offset=".75" stop-color="#b97549"/>
+        <stop offset="1" stop-color="#ffe4ae"/>
+      </linearGradient>
+      <radialGradient id="light">
+        <stop offset=".2" stop-color="#120913" stop-opacity=".46"/>
+        <stop offset=".74" stop-color="#eaa282" stop-opacity=".035"/>
+        <stop offset=".98" stop-color="#160917" stop-opacity=".22"/>
+      </radialGradient>
+      <radialGradient id="enamel" cx=".35" cy=".2" r=".9">
+        <stop stop-color="#87344c"/>
+        <stop offset="1" stop-color="#421328"/>
+      </radialGradient>
+      <path id="star" d="M0 -16 Q1.6 -1.6 12 0 Q1.6 1.6 0 16 Q-1.6 1.6 -12 0 Q-1.6 -1.6 0 -16"/>
+      <g id="center">
+        <circle cy="6" r="103" fill="#130914" opacity=".45"/>
+        <circle r="102" fill="url(#brass)"/>
+        <circle r="93" fill="url(#enamel)" stroke="#542136" stroke-width="3"/>
+        <circle r="84" fill="none" stroke="#fdd498" stroke-width="1.5" opacity=".55"/>
+        <path d="M0 43 C-10 34 -49 8 -49 -18 C-49 -45 -16 -53 0 -29
+                 C16 -53 49 -45 49 -18 C49 8 10 34 0 43Z" fill="url(#brass)"/>
+        <use href="#star" transform="translate(49 -43) scale(.94)" fill="#fff3cd"/>
+        <use href="#star" transform="translate(-48 33) scale(.58)" fill="#ffda9d"/>
+      </g>
+      <g id="pin">
+        <path d="M-31 13 A31 31 0 1 1 31 13 L0 77Z" fill="#100711" opacity=".5" transform="translate(0 6)"/>
+        <path d="M-31 13 A31 31 0 1 1 31 13 L0 77Z" fill="url(#brass)" stroke="#ffdda5" stroke-width="2.5"/>
+        <circle r="15" cy="10" fill="#411225" stroke="#a36641" stroke-width="2"/>
+        <circle r="9" cy="10" fill="url(#enamel)"/>
+      </g>
+    </defs>
+  </svg>
+
+  <main>
+    <header>
+      <div class="edition" id="edition">Silvester 2026 / 27</div>
+      <h1>Ich kann <em>flirten.</em></h1>
+      <p id="intro">Sagte er und klebte sich einen QR-Code aufs Shirt.</p>
+    </header>
+    <div class="stage">
+      <svg id="sky" viewBox="-600 -200 2000 1200" aria-hidden="true"></svg>
+      <button id="wheel" class="wheel" aria-label="Glücksrad drehen"></button>
+    </div>
+    <footer>
+      <button class="primary" id="spin">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 10a8.4 8.4 0 1 0-.8 6M20 4v6h-6"/>
+        </svg>
+        <span>Rad drehen</span>
+      </button>
+      <button class="quiet" id="all">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 5h.2M3 10h.2M3 15h.2M7 5h10M7 10h10M7 15h10"/>
+        </svg>
+        Alle 38 Felder
+      </button>
+    </footer>
+  </main>
+  <dialog id="card" aria-labelledby="headline">
+    <button id="close" aria-label="Schließen">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <path d="M6 6l12 12M6 18 18 6"/>
+      </svg>
+    </button>
+    <div id="view"></div>
+  </dialog>
+  <noscript>Bitte aktiviere JavaScript, um das Glücksrad zu drehen.</noscript>
+
+  <script>
+    "use strict";
+
+    // Die Reihenfolge bestimmt die Nummern. Textpaare gelten vor und ab Mitternacht.
+    const groups = [
+      ["Zusammen", [
+        ["High Five", "Schlag ein! Das war jetzt schon erfolgreicher als mein letzter Anmachspruch."],
+        ["Cheers", "Wir stoßen an. Auf uns und die moderne Technik."],
+        ["Free Drink", "Dein nächster Drink geht auf mich. Was darf’s sein?"],
+        ["Selfie", "Wir machen ein Selfie. Du kennst bestimmt meine gute Seite besser als ich."],
+        ["Hug", "Lust auf eine Umarmung? Ich kann auch analog."],
+        ["Schere, Stein, Papier", "Eine Runde. Wer verliert, spendiert einen Drink."],
+        ["Kompliment", "Du bekommst ein ehrliches Kompliment von mir. Diesmal ohne Textvorlage."],
+        ["Handschlag", "Wir erfinden unseren eigenen Handschlag. Den brauche ich fürs nächste Treffen."],
+        ["Tanzen zusammen", "Ein Lied, wir zwei. Meine Füße erfahren davon gleich zum ersten Mal."]
+      ]],
+      ["Flirt", [
+        ["Händchen halten", "Eine Minute Händchen halten? Mein Handy wird eifersüchtig."],
+        ["Eye Contact", "15 Sekunden Blickkontakt. Wer zuerst lacht, hat verloren. Ich verliere."],
+        ["Instagram", "Tauschen wir Instagram aus? Dann kannst du mich auch bei Tageslicht beurteilen."],
+        ["WhatsApp", "Tauschen wir Nummern? Ich verspreche, die erste Nachricht selbst zu schreiben."],
+        ["Kiss on the Cheek", "Lust auf ein Küsschen auf die Wange? Du wählst die Seite."],
+        ["Kiss on the Mouth", "Wollen wir uns küssen? Ein Ja von dir, eins von mir."],
+        ["Couple Picture", "Wir machen ein Foto, als wären wir seit drei Jahren zusammen. Meine Familie wird Fragen haben."],
+        ["Blind Date", "Fünf Minuten nur wir zwei. Die erste Frage geht auf mich."],
+        ["Rate Me", "Wie gut war mein Flirtversuch auf einer Skala von 1 bis 10? Gibt’s Punkte für den Aufwand?"],
+        ["Joker / Jackpot", "Such dir ein Feld aus oder denk dir selbst etwas aus.", "joker"]
+      ]],
+      ["Auf meine Kosten", [
+        ["Slap", "Ein leichter Klaps auf meinen Oberarm, wenn wir beide wollen. Den dramatischen Abgang übernehme ich."],
+        ["Liegestütze", "Ich mache zehn Liegestütze. Du zählst. Bitte nicht rückwärts."],
+        ["Make-up Artist", "Du darfst mir einen Schnurrbart aufmalen. Bitte abwaschbar, ich habe noch Pläne."],
+        ["Roast Me", "Du hast 30 Sekunden, um mich zu roasten. Der QR-Code ist ein guter Einstieg."],
+        ["Bad Pickup Line", "Ich schulde dir meinen schlechtesten Anmachspruch. Die Auswahl ist riesig."],
+        ["Princess Treatment", "Fünf Minuten bin ich dein persönlicher Butler. Was darf’s sein?"],
+        ["Double Trouble", "Du drehst zweimal. Ich bin beide Male dran.", "double"]
+      ]],
+      ["Silvester", [
+        ["Midnight Kiss", [
+          "Wollen wir uns um Mitternacht küssen? Wir fragen uns um zwölf noch mal.",
+          "Mitternacht knapp verpasst. Lust auf einen verspäteten Neujahrskuss?"
+        ]],
+        ["New Year’s Hug", [
+          "Treffen wir uns um zwölf für eine Neujahrsumarmung?",
+          "Frohes Neues! Holen wir unsere Neujahrsumarmung nach?"
+        ]],
+        ["Mitternachtsdate", [
+          "Schauen wir uns um Mitternacht zusammen das Feuerwerk an?",
+          "Ein kleines Date im neuen Jahr? Lass uns zusammen auf 2027 anstoßen."
+        ]],
+        ["2027", "Du bestimmst meinen guten Vorsatz für 2027. Mit Leuten reden steht schon auf der Liste."],
+        ["Last Picture 2026", [
+          "Wir machen unser letztes gemeinsames Foto für 2026. Auch wenn’s das erste ist.",
+          "Wir stellen das letzte Foto von 2026 nach. Du führst Regie."
+        ]],
+        ["First Picture 2027", [
+          "Verabredung um 00:01 Uhr. Unser erstes gemeinsames Foto im neuen Jahr.",
+          "Zeit für unser erstes gemeinsames Foto im neuen Jahr. Du bestimmst die Pose."
+        ]],
+        ["Zwei-Jahres-Date", [
+          "Unser Date geht von 23:59 bis 00:01 Uhr. Zwei Kalenderjahre in zwei Minuten.",
+          "Den Jahreswechsel haben wir verpasst. Haben wir trotzdem zwei Minuten für ein Date?"
+        ]],
+        ["Bleigießen für 2027", "Du sagst mir voraus, wie mein Jahr 2027 wird. Kommst du zufällig darin vor?"]
+      ]],
+      ["Pech im Spiel", [
+        ["Friendzone", "Glückwunsch, du hast einen neuen Kumpel. Soll ich dich beim nächsten Umzug einplanen?"],
+        ["Niete", "Du hast leider nur mich gewonnen."],
+        ["Trostpreis", "Ein Foto mit mir. Falls ich mal berühmt werde, warst du von Anfang an dabei."],
+        ["404", "Flirtkompetenz nicht gefunden. Bitte versuch’s mit Blickkontakt."]
+      ]]
+    ];
+
+    const fields = groups.flatMap(([group, entries]) =>
+      entries.map(([name, text, type]) => ({ group, name, text, type }))
+    ).map((field, index) => ({ ...field, number: index + 1 }));
+
+    const $ = selector => document.querySelector(selector);
+    const pad = number => String(number).padStart(2, "0");
+    const midnight = Date.parse("2027-01-01T00:00:00+01:00");
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+    const card = $("#card");
+    const view = $("#view");
+
+    function task(field) {
+      return Array.isArray(field.text) ? field.text[Date.now() < midnight ? 0 : 1] : field.text;
+    }
+
+    function clock() {
+      const remaining = midnight - Date.now();
+      if (remaining <= 0) {
+        $("#edition").textContent = "Frohes Neues 2027";
+        $("#intro").textContent = "Neues Jahr. Gleicher Typ. Immer noch mit QR-Code.";
+        return;
+      }
+      if (remaining <= 86400000) {
+        const seconds = Math.ceil(remaining / 1000);
+        const time = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+          .map(pad).join(":");
+        $("#edition").textContent = "Silvester · " + time + " bis 2027";
+      }
+      const delay = remaining > 86400000 ? Math.min(remaining - 86400000, 60000) : remaining % 1000 || 1000;
+      setTimeout(clock, delay);
+    }
+
+    // Gezeichnete Silvesterfunken, unabhängig von Schriftarten und Bilddateien.
+    function sky() {
+      function burst(x, y, scale) {
+        const rays = Array.from({ length: 32 }, (_, i) => {
+          const length = [112, 80, 95, 62, 108, 72][i % 6];
+          return `<path transform="rotate(${i * 11.25})" d="M0 -20V-${length}"
+                        stroke-dasharray="${length - 35} 10 5" opacity="${i % 2 ? .5 : 1}"/>`;
+        });
+        return `<g transform="translate(${x} ${y}) scale(${scale})"
+                   stroke="#efae79" stroke-width="2.4" stroke-linecap="round" opacity=".52">
+                  ${rays.join("")}
+                </g>`;
+      }
+
+      const stars = [
+        [51, 101, 1.1], [115, 48, .54], [21, 182, .42], [721, 57, .94], [762, 113, .45],
+        [798, 210, .83], [733, 728, .65], [654, 770, .46], [69, 698, 1.08],
+        [27, 646, .52], [137, 761, .54], [-251, 291, .83], [1020, 478, 1.13],
+        [918, -65, .66], [-85, -63, .76], [-159, 644, 1.15], [878, 741, 1.1]
+      ];
+      $("#sky").innerHTML = burst(-148, 105, 1.32) + burst(920, 600, 1.24) +
+        stars.map(([x, y, size]) =>
+          `<use href="#star" transform="translate(${x} ${y}) scale(${size})" fill="#ffdb9d"/>`
+        ).join("");
+    }
+
+    // Das erste Feld liegt auf 12 Uhr. Zeiger, Rand und Nabe bleiben beim Drehen stehen.
+    function makeWheel(host, items) {
+      const step = 360 / items.length;
+      const half = Math.PI / items.length;
+      const x = 355 * Math.sin(half);
+      const y = 355 * Math.cos(half);
+      const slice = `M0 0 L${-x} ${-y} A355 355 0 0 1 ${x} ${-y} Z`;
+      const sections = items.map((item, index) => {
+        const gold = item.type === "joker";
+        const fill = gold ? "url(#brass)" : index % 2 ? "#2a1c30" : "#a33050";
+        return `<g transform="rotate(${step * index})">
+                  <path d="${slice}" fill="${fill}" stroke="#f4c38d" stroke-opacity=".55" stroke-width="1.6"/>
+                  <text y="${items.length > 10 ? -298 : -240}" fill="${gold ? "#311324" : "#fff3da"}">
+                    ${pad(item.number)}
+                  </text>
+                </g>`;
+      });
+      const studs = Array.from({ length: 38 }, (_, i) =>
+        `<circle transform="rotate(${360 * i / 38})" cy="-373" r="4.3" fill="#ffdc9b"/>`
+      );
+
+      host.innerHTML = `
+        <svg viewBox="0 0 800 800" aria-hidden="true">
+          <g transform="translate(400 400)">
+            <circle r="395" fill="url(#brass)"/>
+            <circle r="384" fill="#2a1825" stroke="#743e32" stroke-width="3"/>
+            ${studs.join("")}
+            <circle r="362" fill="url(#brass)"/>
+          </g>
+          <g class="rotor">
+            <g transform="translate(400 400)">${sections.join("")}</g>
+          </g>
+          <g transform="translate(400 400)">
+            <circle r="355" fill="url(#light)" stroke="#ffdda5" stroke-width="2"/>
+            <circle r="262" fill="none" stroke="#ffddab" opacity=".42" stroke-width="1.5"/>
+            <use href="#center"/>
+          </g>
+          <use href="#pin" x="400"/>
+        </svg>`;
+
+      const rotor = host.querySelector(".rotor");
+      let angle = 0;
+
+      // Erst das Ergebnis ziehen, dann das Rad genau auf dieses Feld drehen.
+      return async function turn(exclude = null) {
+        const pool = items.filter(item => item !== exclude);
+        const winner = pool[Math.floor(Math.random() * pool.length)];
+        const jitter = (Math.random() - .5) * step * .4;
+        const target = (360 - items.indexOf(winner) * step + jitter + 360) % 360;
+        const travel = (target - angle + 360) % 360 + 360 * (items.length > 10 ? 5 : 3);
+        const rotate = degrees => `rotate(${degrees}deg)`;
+        if (!reducedMotion.matches && rotor.animate) {
+          const animation = rotor.animate([
+            { transform: rotate(angle) }, { transform: rotate(angle + travel) }
+          ], { duration: items.length > 10 ? 3650 : 2100, easing: "cubic-bezier(.12,.62,.12,1)" });
+          await animation.finished;
+        }
+        angle = target;
+        rotor.style.transform = rotate(angle);
+        return winner;
+      };
+    }
+
+    // Die Texte der Karten, auch eigene Joker-Ideen, bleiben auf dem Gerät.
+    function element(tag, className = "", text = "") {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    }
+
+    function button(text, onClick, style = "primary") {
+      const node = element("button", style, text);
+      node.type = "button";
+      node.addEventListener("click", onClick);
+      return node;
+    }
+
+    function screen(label, title, description = "", catalog = false) {
+      card.classList.toggle("catalog", catalog);
+      const heading = element("h2", "", title);
+      heading.id = "headline";
+      heading.tabIndex = -1;
+      view.replaceChildren(element("p", "eyebrow", label), heading);
+      if (description) view.append(element("p", "message", description));
+      if (!card.open) card.showModal();
+      card.scrollTop = 0;
+      heading.focus({ preventScroll: true });
+    }
+
+    function actions(...nodes) {
+      const bar = element("div", "actions");
+      bar.append(...nodes);
+      view.append(bar);
+      return bar;
+    }
+
+    function finish(fromJoker = false) {
+      const bar = actions(button("Neu drehen", spin));
+      if (fromJoker) bar.append(button("Wahl ändern", joker, "quiet"));
+      bar.append(element("p", "note", "Zeig mir die Karte, wenn du magst."));
+    }
+
+    function showResult(field, fromJoker = false) {
+      if (field.type === "joker") return joker();
+      if (field.type === "double") return doubleTrouble(fromJoker);
+      screen(`Feld ${pad(field.number)} · ${field.group}`, field.name, task(field));
+      finish(fromJoker);
+    }
+
+    // Beim normalen Stöbern öffnet sich die Beschreibung, beim Joker die gewählte Karte.
+    function catalog(choose = false) {
+      screen(choose ? "Joker" : "Glücksrad", choose ? "Feld wählen" : "Alle 38 Felder", "", true);
+      const list = element("div", "fields");
+      for (const [group] of groups) {
+        list.append(element("h3", "", group));
+        for (const field of fields.filter(item => item.group === group)) {
+          if (choose && field.type === "joker") continue;
+          const row = choose
+            ? button("", () => showResult(field, true), "row")
+            : element("summary", "row");
+          row.append(element("span", "number", pad(field.number)), field.name);
+          if (choose) {
+            list.append(row);
+          } else {
+            const details = element("details");
+            details.append(row, element("p", "", task(field)));
+            list.append(details);
+          }
+        }
+      }
+      view.append(list);
+      if (choose) view.append(button("Zurück zum Joker", joker, "quiet"));
+    }
+
+    function joker() {
+      const field = fields.find(item => item.type === "joker");
+      screen("Jackpot", "Joker", task(field));
+      actions(
+        button("Feld aussuchen", () => catalog(true)),
+        button("Eigene Idee", ownIdea, "secondary"),
+        button("Neu drehen", spin, "quiet")
+      );
+    }
+
+    function ownIdea() {
+      screen("Joker", "Deine Idee");
+      const input = element("textarea");
+      input.placeholder = "Was machen wir zusammen?";
+      input.setAttribute("aria-label", "Deine eigene Aufgabe");
+      input.maxLength = 140;
+      input.rows = 3;
+      view.append(input);
+
+      const show = button("Aufgabe anzeigen", () => {
+        const idea = input.value.trim();
+        if (!idea) return;
+        screen("Joker", "Deine Idee", idea);
+        finish(true);
+      });
+      show.disabled = true;
+      input.addEventListener("input", () => { show.disabled = !input.value.trim() });
+      actions(show, button("Zurück zum Joker", joker, "quiet"));
+      input.focus();
+    }
+
+    // Nur die sechs Einzelaufgaben kommen aufs zweite Rad. Keine Wiederholung.
+    function doubleTrouble(fromJoker) {
+      const field = fields.find(item => item.type === "double");
+      const tasks = fields.filter(item => item.group === field.group && item !== field);
+      screen("Auf meine Kosten", "Double Trouble", task(field));
+      const wheel = element("div", "wheel small");
+      const results = element("div", "results");
+      results.setAttribute("aria-live", "polite");
+      view.append(wheel, results);
+      const turn = makeWheel(wheel, tasks);
+      let first = null;
+      const next = button("Erste Aufgabe drehen", async () => {
+        next.disabled = true;
+        next.textContent = "Dreht …";
+        const winner = await turn(first);
+        if (!card.open || !wheel.isConnected) return;
+
+        const line = element("p");
+        line.append(element("strong", "", winner.name), task(winner));
+        results.append(line);
+        if (!first) {
+          first = winner;
+          view.querySelector(".message").remove();
+          next.disabled = false;
+          next.textContent = "Zweite Aufgabe drehen";
+          next.focus({ preventScroll: true });
+          next.scrollIntoView({ block: "nearest" });
+        } else {
+          wheel.remove();
+          bar.remove();
+          finish(fromJoker);
+          card.scrollTop = 0;
+          $("#headline").focus({ preventScroll: true });
+        }
+      });
+      const bar = actions(next);
+      if (fromJoker) bar.append(button("Wahl ändern", joker, "quiet"));
+    }
+
+    const turnMain = makeWheel($("#wheel"), fields);
+    const controls = [$("#spin"), $("#wheel"), $("#all")];
+
+    async function spin() {
+      if ($("#spin").disabled) return;
+      if (card.open) card.close();
+      controls.forEach(control => { control.disabled = true });
+      $("#spin span").textContent = "Dreht …";
+      try {
+        const result = await turnMain();
+        showResult(result);
+      } finally {
+        controls.forEach(control => { control.disabled = false });
+        $("#spin span").textContent = "Rad drehen";
+      }
+    }
+
+    $("#spin").addEventListener("click", spin);
+    $("#wheel").addEventListener("click", spin);
+    $("#all").addEventListener("click", () => catalog());
+    $("#close").addEventListener("click", () => card.close());
+    card.addEventListener("click", event => {
+      if (event.target === card) card.close();
+    });
+    card.addEventListener("close", () => {
+      if (!card.open) view.replaceChildren();
+    });
+    clock();
+    sky();
+  </script>
+</body>
+</html>
