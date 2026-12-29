@@ -72,6 +72,7 @@
       letter-spacing: -.05em;
       margin-top: 6px;
     }
+    .intro { margin: 9px auto 0; color: var(--muted); font-size: clamp(.88rem, 3.9vw, 1rem); text-wrap: balance }
     .stage {
       width: min(91vw, 486px);
       width: min(91vw, max(240px, 55svh), 486px);
@@ -239,6 +240,7 @@
     h2:focus { outline: none }
     .win h2 { font-size: 1rem; letter-spacing: 0; font-weight: 500 }
     .win strong {
+      overflow-wrap: anywhere;
       display: block;
       margin: 6px 0;
       font: italic 400 clamp(1.85rem, 8.2vw, 2.2rem)/1.06 var(--serif);
@@ -266,7 +268,7 @@
     input { width: 100%; background: #120d16a6; border: 1px solid #edc38c77; border-radius: 14px; padding: 13px }
     input::placeholder { color: #b6a2ac }
     @media (max-height: 660px) {
-      .stage { width: min(93vw, max(238px, 100svh - 254px)); margin-block: 25px 19px }
+      .stage { width: min(93vw, max(238px, 100svh - 281px)); margin-block: 25px 19px }
       h1 { font-size: 2.9rem }
       #spin { min-height: 50px }
       #all svg { color: var(--gold) }
@@ -284,6 +286,7 @@
     <header>
       <p class="edition">2026 / 2027</p>
       <h1>Silvester</h1>
+      <p class="intro">Ein Dreh pro Person. Elf mögliche Gewinne.</p>
     </header>
     <div class="stage">
       <svg id="sky" viewBox="-600 -200 2000 1200" aria-hidden="true"></svg>
@@ -389,19 +392,18 @@
   <script>
     "use strict";
 
-    // Aufschrift, Text nach „Du hast“ und der kurze Satz auf der Karte.
     const messages = new Map([
-      ["Umarmung", ["eine Umarmung", "Einmal drücken? Diesmal ohne Knopf."]],
-      ["Kuss", ["einen Kuss", "Nur wenn wir beide wollen. Das Rad hat kein Stimmrecht."]],
-      ["Anstoßen", ["einen Toast auf uns", "Gläser hoch! Ich halte die Rede kurz."]],
-      ["Drink ausgeben", ["einen Drink", "Du suchst aus, ich zahl."]],
-      ["Tanzen", ["einen Tanz", "Ein Lied mit mir. Taktgefühl ist optional."]],
-      ["10 Liegestütze", ["10 Liegestütze", "Ich mach sie. Du zählst. Bitte vorwärts."]],
-      ["Händchen halten", ["meine Hand", "Für eine Minute. Keine Sorge, kein Antrag."]],
-      ["Bild zusammen", ["ein Foto mit mir", "Du wählst die Pose. Ich such meine gute Seite."]],
-      ["Friendzone", ["einen neuen Kumpel", "Willkommen in der Friendzone. Schlag ein!"]],
-      ["Nummer", ["meine Nummer", "Tauschen wir Nummern? Ich schreib zuerst."]],
-      ["Joker", ["einen Joker", "Du darfst wählen oder dir selbst etwas ausdenken."]]
+      ["Umarmung", "eine Umarmung von mir"],
+      ["Kuss", "einen Kuss von mir"],
+      ["Anstoßen", "einen Neujahrstoast mit mir"],
+      ["Drink ausgeben", "einen Drink auf meine Kosten"],
+      ["Tanzen", "einen Tanz mit mir"],
+      ["10 Liegestütze", "10 Liegestütze von mir"],
+      ["Händchen halten", "eine Minute Händchenhalten mit mir"],
+      ["Bild zusammen", "ein Foto mit mir"],
+      ["Friendzone", "einen Platz in der Friendzone"],
+      ["Nummer", "meine Handynummer"],
+      ["Joker", "einen Joker"]
     ]);
     const prizes = [...messages.keys()];
     const step = 360 / prizes.length;
@@ -671,10 +673,10 @@
     function showResult(party = true) {
       const isJoker = win.prize === "Joker";
       const choice = isJoker && win.choice ? win.choice : win.prize;
-      const [what, detail] = messages.get(choice) || ["einen Wunsch", "„" + choice + "“"];
+      const what = messages.get(choice) || "„" + choice + "“";
       const heading = screen("win", "Du hast ");
       heading.append(element("strong", "", what), " gewonnen!");
-      view.append(element("p", "", detail));
+      view.append(element("p", "", "Komm gerne zu mir und zeige mir, was du gewonnen hast."));
 
       if (isJoker && !win.choice) {
         const options = element("div", "options");
