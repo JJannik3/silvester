@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#110d16">
-  <title>Janniks Silvesterglücksrad 26/27</title>
+  <title>Janniks Silvesterglücksrad</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23281a2b'/%3E%3Cpath d='M7 11H33L20 24ZM20 24V32M13 32H27' stroke='%23ffe0a6' stroke-width='2' fill='%23f5b667' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='10' r='4' fill='%23ffe9b3'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -50,7 +50,6 @@
     header, footer { position: relative; z-index: 1 }
     .edition {
       font: 650 .79rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-      text-transform: uppercase;
       margin-bottom: 7px;
       letter-spacing: .19em;
       color: var(--gold);
@@ -69,12 +68,19 @@
     }
     .edition::after { transform: scaleX(-1) }
     h1 {
-      font: 400 clamp(1.4rem, min(9.1vw, 6.4svh), 3.65rem)/1.04 var(--serif);
-      letter-spacing: -.05em;
+      font: 400 clamp(1.38rem, min(8.15vw, 6.1svh), 3.45rem)/1.1 var(--serif);
+      color: #fff;
+      letter-spacing: -.04em;
       text-wrap: balance;
     }
-    h1 .year { color: var(--gold); font-size: .85em; font-style: italic; white-space: nowrap }
-    .intro { max-width: min(90vw, 32ch); margin: 9px auto 0; color: var(--muted); font-size: clamp(.88rem, 3.9vw, 1rem); text-wrap: balance }
+    .intro {
+      max-width: min(91vw, 33ch);
+      margin: 10px auto 0;
+      color: #ecdee5;
+      font-size: clamp(.95rem, 4.2vw, 1.08rem);
+      line-height: 1.4;
+      text-wrap: balance;
+    }
     .stage {
       width: min(91vw, 486px);
       width: min(91vw, max(240px, 55svh), 486px);
@@ -294,8 +300,9 @@
 <body>
   <main>
     <header>
-      <h1><span class="edition">Janniks</span> Silvesterglücksrad <span class="year">26/27</span></h1>
-      <p class="intro">Drehe das Glücksrad und gewinne einen von 11 tollen Gewinnen.</p>
+      <p class="edition">2026 / 2027</p>
+      <h1>Janniks Silvesterglücksrad</h1>
+      <p class="intro">Dreh einmal am Glücksrad und gewinne einen von 11 Preisen.</p>
     </header>
     <div class="stage">
       <svg id="sky" viewBox="-600 -200 2000 1200" aria-hidden="true"></svg>
