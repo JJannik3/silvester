@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#110d16">
-  <title>Silvester 26/27 · Glücksrad</title>
+  <title>Janniks Silvesterglücksrad 26/27</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%23281a2b'/%3E%3Cpath d='M7 11H33L20 24ZM20 24V32M13 32H27' stroke='%23ffe0a6' stroke-width='2' fill='%23f5b667' stroke-linejoin='round'/%3E%3Ccircle cx='29' cy='10' r='4' fill='%23ffe9b3'/%3E%3C/svg%3E">
   <style>
     :root {
@@ -49,8 +49,9 @@
     }
     header, footer { position: relative; z-index: 1 }
     .edition {
-      font-size: .79rem;
-      font-weight: 650;
+      font: 650 .79rem/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      text-transform: uppercase;
+      margin-bottom: 7px;
       letter-spacing: .19em;
       color: var(--gold);
       display: flex;
@@ -68,11 +69,12 @@
     }
     .edition::after { transform: scaleX(-1) }
     h1 {
-      font: 400 clamp(3rem, min(15vw, 8.6svh), 5.2rem)/1.04 var(--serif);
+      font: 400 clamp(1.4rem, min(9.1vw, 6.4svh), 3.65rem)/1.04 var(--serif);
       letter-spacing: -.05em;
-      margin-top: 6px;
+      text-wrap: balance;
     }
-    .intro { margin: 9px auto 0; color: var(--muted); font-size: clamp(.88rem, 3.9vw, 1rem); text-wrap: balance }
+    h1 .year { color: var(--gold); font-size: .85em; font-style: italic; white-space: nowrap }
+    .intro { max-width: min(90vw, 32ch); margin: 9px auto 0; color: var(--muted); font-size: clamp(.88rem, 3.9vw, 1rem); text-wrap: balance }
     .stage {
       width: min(91vw, 486px);
       width: min(91vw, max(240px, 55svh), 486px);
@@ -257,10 +259,19 @@
       line-height: 1.35;
     }
     .catalog .sheet { width: min(89vw, 360px); overflow: hidden }
-    .catalog #view { display: flex; flex-direction: column; max-height: 89dvh; padding-bottom: 12px }
+    .catalog #view { display: flex; flex-direction: column; max-height: 89vh; max-height: 89dvh; padding-bottom: 12px }
     ul { list-style: none; overflow-y: auto; overscroll-behavior: contain; padding: 0 3px; margin-top: 14px }
     li { padding: clamp(7px, 1.25svh, 11px) 0 }
     li + li { border-top: 1px solid var(--rule) }
+    li strong { font-weight: 600 }
+    li small {
+      display: block;
+      margin-top: 2px;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.35;
+      text-wrap: balance;
+    }
     .pick li { padding: 0 }
     li button { width: 100%; outline-offset: -2px }
     .options { display: grid; gap: 8px; margin-top: 16px }
@@ -269,7 +280,6 @@
     input::placeholder { color: #b6a2ac }
     @media (max-height: 660px) {
       .stage { width: min(93vw, max(238px, 100svh - 281px)); margin-block: 25px 19px }
-      h1 { font-size: 2.9rem }
       #spin { min-height: 50px }
       #all svg { color: var(--gold) }
     .link { margin-top: 3px }
@@ -284,9 +294,8 @@
 <body>
   <main>
     <header>
-      <p class="edition">2026 / 2027</p>
-      <h1>Silvester</h1>
-      <p class="intro">Ein Dreh pro Person. Elf mögliche Gewinne.</p>
+      <h1><span class="edition">Janniks</span> Silvesterglücksrad <span class="year">26/27</span></h1>
+      <p class="intro">Drehe das Glücksrad und gewinne einen von 11 tollen Gewinnen.</p>
     </header>
     <div class="stage">
       <svg id="sky" viewBox="-600 -200 2000 1200" aria-hidden="true"></svg>
@@ -404,6 +413,19 @@
       ["Friendzone", "einen Platz in der Friendzone"],
       ["Nummer", "meine Handynummer"],
       ["Joker", "einen Joker"]
+    ]);
+    const descriptions = new Map([
+      ["Umarmung", "Du bekommst eine Umarmung von mir."],
+      ["Kuss", "Wir küssen uns, wenn wir beide möchten."],
+      ["Anstoßen", "Wir stoßen auf das neue Jahr an."],
+      ["Drink ausgeben", "Du suchst dir einen Drink aus, ich zahle."],
+      ["Tanzen", "Wir tanzen ein Lied lang zusammen."],
+      ["10 Liegestütze", "Ich mache zehn Liegestütze für dich."],
+      ["Händchen halten", "Wir halten eine Minute lang Händchen."],
+      ["Bild zusammen", "Wir machen ein Foto zusammen."],
+      ["Friendzone", "Wir bleiben Freunde."],
+      ["Nummer", "Du bekommst meine Handynummer."],
+      ["Joker", "Such dir einen Gewinn aus oder denk dir selbst etwas aus."]
     ]);
     const prizes = [...messages.keys()];
     const step = 360 / prizes.length;
@@ -695,7 +717,11 @@
       for (const name of prizes) {
         if (choose && name === "Joker") continue;
         const row = element("li");
-        row.append(choose ? button(name, () => play(name), "") : name);
+        if (choose) {
+          row.append(button(name, () => play(name), ""));
+        } else {
+          row.append(element("strong", "", name), element("small", "", descriptions.get(name)));
+        }
         list.append(row);
       }
       view.append(list);
